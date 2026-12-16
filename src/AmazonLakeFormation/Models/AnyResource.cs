@@ -15,8 +15,9 @@ public record AnyResource
     /// <summary>
     /// The type of resource that the grant covers. The only supported value is TABLE.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("ResourceType")]
-    public string ResourceType { get; } = "TABLE";
+    public string ResourceType { get; private init; } = "TABLE";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -11,6 +11,7 @@ Accessor: `client.Resources` · Source: `src/AmazonLakeFormation/Api/Resources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeregisterResource(DeregisterResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeregisterResourceError>> DeregisterResourceAsResult(DeregisterResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeregisterResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Resources` · Source: `src/AmazonLakeFormation/Api/Resources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeResource(DescribeResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeResourceResponse`
+- **Result**: `Task<ApiResult<DescribeResourceResponse, DescribeResourceError>> DescribeResourceAsResult(DescribeResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.Resources` · Source: `src/AmazonLakeFormation/Api/Resources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `GrantPermissions(GrantPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, GrantPermissionsError>> GrantPermissionsAsResult(GrantPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GrantPermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,6 +62,7 @@ Accessor: `client.Resources` · Source: `src/AmazonLakeFormation/Api/Resources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListPermissions(ListPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListPermissionsResponse`
+- **Result**: `Task<ApiResult<ListPermissionsResponse, ListPermissionsError>> ListPermissionsAsResult(ListPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.Resources` · Source: `src/AmazonLakeFormation/Api/Resources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListResources(ListResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListResourcesResponse`
+- **Result**: `Task<ApiResult<ListResourcesResponse, ListResourcesError>> ListResourcesAsResult(ListResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListResourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.Resources` · Source: `src/AmazonLakeFormation/Api/Resources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `RegisterResource(RegisterResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RegisterResourceError>> RegisterResourceAsResult(RegisterResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAlreadyExistsException([NotNullWhen(true)] out AlreadyExistsException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +116,7 @@ Accessor: `client.Resources` · Source: `src/AmazonLakeFormation/Api/Resources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `RevokePermissions(RevokePermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RevokePermissionsError>> RevokePermissionsAsResult(RevokePermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokePermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

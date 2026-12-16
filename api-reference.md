@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<AddLfTagsToResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddLfTagsToResourceAsResult(new AddLfTagsToResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddLfTagsToResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<AddLfTagsToResourceError> ex)
 **OnSuccess**: <code>[AddLfTagsToResourceResponse](src/AmazonLakeFormation/Models/AddLfTagsToResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[AddLfTagsToResourceError](src/AmazonLakeFormation/Errors/AddLfTagsToResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddLfTagsToResourceResponse, AddLfTagsToResourceError&gt;&gt; AddLfTagsToResourceAsResult(AddLfTagsToResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -116,6 +142,31 @@ catch (ApiException<AssumeDecoratedRoleWithSamlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssumeDecoratedRoleWithSamlAsResult(
+    new AssumeDecoratedRoleWithSamlOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssumeDecoratedRoleWithSamlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -134,6 +185,8 @@ catch (ApiException<AssumeDecoratedRoleWithSamlError> ex)
 **OnSuccess**: <code>[AssumeDecoratedRoleWithSamlResponse](src/AmazonLakeFormation/Models/AssumeDecoratedRoleWithSamlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[AssumeDecoratedRoleWithSamlError](src/AmazonLakeFormation/Errors/AssumeDecoratedRoleWithSamlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssumeDecoratedRoleWithSamlResponse, AssumeDecoratedRoleWithSamlError&gt;&gt; AssumeDecoratedRoleWithSamlAsResult(AssumeDecoratedRoleWithSamlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -182,6 +235,30 @@ catch (ApiException<AttachRlsPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AttachRlsPolicyAsResult(new AttachRlsPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAlreadyExistsException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AlreadyExistsException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -200,6 +277,8 @@ catch (ApiException<AttachRlsPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[AttachRlsPolicyError](src/AmazonLakeFormation/Errors/AttachRlsPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AttachRlsPolicyError&gt;&gt; AttachRlsPolicyAsResult(AttachRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -248,6 +327,30 @@ catch (ApiException<BatchGrantPermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGrantPermissionsAsResult(new BatchGrantPermissionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGrantPermissionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -266,6 +369,8 @@ catch (ApiException<BatchGrantPermissionsError> ex)
 **OnSuccess**: <code>[BatchGrantPermissionsResponse](src/AmazonLakeFormation/Models/BatchGrantPermissionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[BatchGrantPermissionsError](src/AmazonLakeFormation/Errors/BatchGrantPermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGrantPermissionsResponse, BatchGrantPermissionsError&gt;&gt; BatchGrantPermissionsAsResult(BatchGrantPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -314,6 +419,30 @@ catch (ApiException<BatchRevokePermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchRevokePermissionsAsResult(new BatchRevokePermissionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchRevokePermissionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -332,6 +461,8 @@ catch (ApiException<BatchRevokePermissionsError> ex)
 **OnSuccess**: <code>[BatchRevokePermissionsResponse](src/AmazonLakeFormation/Models/BatchRevokePermissionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[BatchRevokePermissionsError](src/AmazonLakeFormation/Errors/BatchRevokePermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchRevokePermissionsResponse, BatchRevokePermissionsError&gt;&gt; BatchRevokePermissionsAsResult(BatchRevokePermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -380,6 +511,30 @@ catch (ApiException<CancelTransactionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CancelTransactionAsResult(new CancelTransactionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -398,6 +553,8 @@ catch (ApiException<CancelTransactionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CancelTransactionError](src/AmazonLakeFormation/Errors/CancelTransactionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CancelTransactionError&gt;&gt; CancelTransactionAsResult(CancelTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -446,6 +603,30 @@ catch (ApiException<CommitTransactionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CommitTransactionAsResult(new CommitTransactionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CommitTransactionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -464,6 +645,8 @@ catch (ApiException<CommitTransactionError> ex)
 **OnSuccess**: <code>[CommitTransactionResponse](src/AmazonLakeFormation/Models/CommitTransactionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CommitTransactionError](src/AmazonLakeFormation/Errors/CommitTransactionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CommitTransactionResponse, CommitTransactionError&gt;&gt; CommitTransactionAsResult(CommitTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -512,6 +695,30 @@ catch (ApiException<CreateDataCellsFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateDataCellsFilterAsResult(new CreateDataCellsFilterOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAlreadyExistsException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AlreadyExistsException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -530,6 +737,8 @@ catch (ApiException<CreateDataCellsFilterError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CreateDataCellsFilterError](src/AmazonLakeFormation/Errors/CreateDataCellsFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateDataCellsFilterError&gt;&gt; CreateDataCellsFilterAsResult(CreateDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -578,6 +787,30 @@ catch (ApiException<CreateLfTagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateLfTagAsResult(new CreateLfTagRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -596,6 +829,8 @@ catch (ApiException<CreateLfTagError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CreateLfTagError](src/AmazonLakeFormation/Errors/CreateLfTagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateLfTagError&gt;&gt; CreateLfTagAsResult(CreateLfTagRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -644,6 +879,30 @@ catch (ApiException<CreateLfTagExpressionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateLfTagExpressionAsResult(new CreateLfTagExpressionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -662,6 +921,8 @@ catch (ApiException<CreateLfTagExpressionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CreateLfTagExpressionError](src/AmazonLakeFormation/Errors/CreateLfTagExpressionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateLfTagExpressionError&gt;&gt; CreateLfTagExpressionAsResult(CreateLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -711,6 +972,31 @@ catch (ApiException<CreateLakeFormationIdentityCenterConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateLakeFormationIdentityCenterConfigurationAsResult(
+    new CreateLakeFormationIdentityCenterConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLakeFormationIdentityCenterConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAlreadyExistsException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AlreadyExistsException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -729,6 +1015,8 @@ catch (ApiException<CreateLakeFormationIdentityCenterConfigurationError> ex)
 **OnSuccess**: <code>[CreateLakeFormationIdentityCenterConfigurationResponse](src/AmazonLakeFormation/Models/CreateLakeFormationIdentityCenterConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CreateLakeFormationIdentityCenterConfigurationError](src/AmazonLakeFormation/Errors/CreateLakeFormationIdentityCenterConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLakeFormationIdentityCenterConfigurationResponse, CreateLakeFormationIdentityCenterConfigurationError&gt;&gt; CreateLakeFormationIdentityCenterConfigurationAsResult(CreateLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -777,6 +1065,30 @@ catch (ApiException<CreateLakeFormationOptInError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateLakeFormationOptInAsResult(new CreateLakeFormationOptInOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -795,6 +1107,8 @@ catch (ApiException<CreateLakeFormationOptInError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CreateLakeFormationOptInError](src/AmazonLakeFormation/Errors/CreateLakeFormationOptInError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateLakeFormationOptInError&gt;&gt; CreateLakeFormationOptInAsResult(CreateLakeFormationOptInOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -843,6 +1157,30 @@ catch (ApiException<CreateRlsPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateRlsPolicyAsResult(new CreateRlsPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAlreadyExistsException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AlreadyExistsException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -861,6 +1199,8 @@ catch (ApiException<CreateRlsPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[CreateRlsPolicyError](src/AmazonLakeFormation/Errors/CreateRlsPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateRlsPolicyError&gt;&gt; CreateRlsPolicyAsResult(CreateRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -909,6 +1249,30 @@ catch (ApiException<DeleteDataCellsFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteDataCellsFilterAsResult(new DeleteDataCellsFilterOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -927,6 +1291,8 @@ catch (ApiException<DeleteDataCellsFilterError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeleteDataCellsFilterError](src/AmazonLakeFormation/Errors/DeleteDataCellsFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDataCellsFilterError&gt;&gt; DeleteDataCellsFilterAsResult(DeleteDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -975,6 +1341,30 @@ catch (ApiException<DeleteLfTagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteLfTagAsResult(new DeleteLfTagOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -993,6 +1383,8 @@ catch (ApiException<DeleteLfTagError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeleteLfTagError](src/AmazonLakeFormation/Errors/DeleteLfTagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLfTagError&gt;&gt; DeleteLfTagAsResult(DeleteLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1041,6 +1433,30 @@ catch (ApiException<DeleteLfTagExpressionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteLfTagExpressionAsResult(new DeleteLfTagExpressionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1059,6 +1475,8 @@ catch (ApiException<DeleteLfTagExpressionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeleteLfTagExpressionError](src/AmazonLakeFormation/Errors/DeleteLfTagExpressionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLfTagExpressionError&gt;&gt; DeleteLfTagExpressionAsResult(DeleteLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1108,6 +1526,31 @@ catch (ApiException<DeleteLakeFormationIdentityCenterConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteLakeFormationIdentityCenterConfigurationAsResult(
+    new DeleteLakeFormationIdentityCenterConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1126,6 +1569,8 @@ catch (ApiException<DeleteLakeFormationIdentityCenterConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeleteLakeFormationIdentityCenterConfigurationError](src/AmazonLakeFormation/Errors/DeleteLakeFormationIdentityCenterConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLakeFormationIdentityCenterConfigurationError&gt;&gt; DeleteLakeFormationIdentityCenterConfigurationAsResult(DeleteLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1174,6 +1619,30 @@ catch (ApiException<DeleteLakeFormationOptInError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteLakeFormationOptInAsResult(new DeleteLakeFormationOptInOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1192,6 +1661,8 @@ catch (ApiException<DeleteLakeFormationOptInError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeleteLakeFormationOptInError](src/AmazonLakeFormation/Errors/DeleteLakeFormationOptInError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLakeFormationOptInError&gt;&gt; DeleteLakeFormationOptInAsResult(DeleteLakeFormationOptInOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1240,6 +1711,30 @@ catch (ApiException<DeleteObjectsOnCancelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteObjectsOnCancelAsResult(new DeleteObjectsOnCancelOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1258,6 +1753,8 @@ catch (ApiException<DeleteObjectsOnCancelError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeleteObjectsOnCancelError](src/AmazonLakeFormation/Errors/DeleteObjectsOnCancelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteObjectsOnCancelError&gt;&gt; DeleteObjectsOnCancelAsResult(DeleteObjectsOnCancelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1306,6 +1803,30 @@ catch (ApiException<DeleteRlsPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteRlsPolicyAsResult(new DeleteRlsPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1324,6 +1845,8 @@ catch (ApiException<DeleteRlsPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeleteRlsPolicyError](src/AmazonLakeFormation/Errors/DeleteRlsPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteRlsPolicyError&gt;&gt; DeleteRlsPolicyAsResult(DeleteRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1373,6 +1896,31 @@ catch (ApiException<DescribeLakeFormationIdentityCenterConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeLakeFormationIdentityCenterConfigurationAsResult(
+    new DescribeLakeFormationIdentityCenterConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeLakeFormationIdentityCenterConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1391,6 +1939,8 @@ catch (ApiException<DescribeLakeFormationIdentityCenterConfigurationError> ex)
 **OnSuccess**: <code>[DescribeLakeFormationIdentityCenterConfigurationResponse](src/AmazonLakeFormation/Models/DescribeLakeFormationIdentityCenterConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DescribeLakeFormationIdentityCenterConfigurationError](src/AmazonLakeFormation/Errors/DescribeLakeFormationIdentityCenterConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeLakeFormationIdentityCenterConfigurationResponse, DescribeLakeFormationIdentityCenterConfigurationError&gt;&gt; DescribeLakeFormationIdentityCenterConfigurationAsResult(DescribeLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1439,6 +1989,30 @@ catch (ApiException<DescribeTransactionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeTransactionAsResult(new DescribeTransactionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTransactionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1457,6 +2031,8 @@ catch (ApiException<DescribeTransactionError> ex)
 **OnSuccess**: <code>[DescribeTransactionResponse](src/AmazonLakeFormation/Models/DescribeTransactionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DescribeTransactionError](src/AmazonLakeFormation/Errors/DescribeTransactionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTransactionResponse, DescribeTransactionError&gt;&gt; DescribeTransactionAsResult(DescribeTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1505,6 +2081,30 @@ catch (ApiException<DetachRlsPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DetachRlsPolicyAsResult(new DetachRlsPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1523,6 +2123,8 @@ catch (ApiException<DetachRlsPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DetachRlsPolicyError](src/AmazonLakeFormation/Errors/DetachRlsPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DetachRlsPolicyError&gt;&gt; DetachRlsPolicyAsResult(DetachRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1571,6 +2173,30 @@ catch (ApiException<ExtendTransactionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ExtendTransactionAsResult(new ExtendTransactionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1589,6 +2215,8 @@ catch (ApiException<ExtendTransactionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ExtendTransactionError](src/AmazonLakeFormation/Errors/ExtendTransactionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ExtendTransactionError&gt;&gt; ExtendTransactionAsResult(ExtendTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1637,6 +2265,30 @@ catch (ApiException<GetDataCellsFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDataCellsFilterAsResult(new GetDataCellsFilterOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDataCellsFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1655,6 +2307,8 @@ catch (ApiException<GetDataCellsFilterError> ex)
 **OnSuccess**: <code>[GetDataCellsFilterResponse](src/AmazonLakeFormation/Models/GetDataCellsFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetDataCellsFilterError](src/AmazonLakeFormation/Errors/GetDataCellsFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDataCellsFilterResponse, GetDataCellsFilterError&gt;&gt; GetDataCellsFilterAsResult(GetDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1703,6 +2357,30 @@ catch (ApiException<GetDataLakePrincipalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDataLakePrincipalAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDataLakePrincipalResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOperationTimeoutException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OperationTimeoutException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1711,6 +2389,8 @@ catch (ApiException<GetDataLakePrincipalError> ex)
 **OnSuccess**: <code>[GetDataLakePrincipalResponse](src/AmazonLakeFormation/Models/GetDataLakePrincipalResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetDataLakePrincipalError](src/AmazonLakeFormation/Errors/GetDataLakePrincipalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDataLakePrincipalResponse, GetDataLakePrincipalError&gt;&gt; GetDataLakePrincipalAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1759,6 +2439,30 @@ catch (ApiException<GetDataLakeSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDataLakeSettingsAsResult(new GetDataLakeSettingsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDataLakeSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1777,6 +2481,8 @@ catch (ApiException<GetDataLakeSettingsError> ex)
 **OnSuccess**: <code>[GetDataLakeSettingsResponse](src/AmazonLakeFormation/Models/GetDataLakeSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetDataLakeSettingsError](src/AmazonLakeFormation/Errors/GetDataLakeSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDataLakeSettingsResponse, GetDataLakeSettingsError&gt;&gt; GetDataLakeSettingsAsResult(GetDataLakeSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1826,6 +2532,31 @@ catch (ApiException<GetEffectivePermissionsForPathError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEffectivePermissionsForPathAsResult(
+    new GetEffectivePermissionsForPathOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEffectivePermissionsForPathResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1844,6 +2575,8 @@ catch (ApiException<GetEffectivePermissionsForPathError> ex)
 **OnSuccess**: <code>[GetEffectivePermissionsForPathResponse](src/AmazonLakeFormation/Models/GetEffectivePermissionsForPathResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetEffectivePermissionsForPathError](src/AmazonLakeFormation/Errors/GetEffectivePermissionsForPathError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEffectivePermissionsForPathResponse, GetEffectivePermissionsForPathError&gt;&gt; GetEffectivePermissionsForPathAsResult(GetEffectivePermissionsForPathOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1893,6 +2626,31 @@ catch (ApiException<GetGlueFunctionSessionContextError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetGlueFunctionSessionContextAsResult(
+    new GetGlueFunctionSessionContextOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGlueFunctionSessionContextResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1911,6 +2669,8 @@ catch (ApiException<GetGlueFunctionSessionContextError> ex)
 **OnSuccess**: <code>[GetGlueFunctionSessionContextResponse](src/AmazonLakeFormation/Models/GetGlueFunctionSessionContextResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetGlueFunctionSessionContextError](src/AmazonLakeFormation/Errors/GetGlueFunctionSessionContextError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGlueFunctionSessionContextResponse, GetGlueFunctionSessionContextError&gt;&gt; GetGlueFunctionSessionContextAsResult(GetGlueFunctionSessionContextOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1959,6 +2719,30 @@ catch (ApiException<GetLfTagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLfTagAsResult(new GetLfTagOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLfTagResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1977,6 +2761,8 @@ catch (ApiException<GetLfTagError> ex)
 **OnSuccess**: <code>[GetLfTagResponse](src/AmazonLakeFormation/Models/GetLfTagResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetLfTagError](src/AmazonLakeFormation/Errors/GetLfTagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLfTagResponse, GetLfTagError&gt;&gt; GetLfTagAsResult(GetLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2025,6 +2811,30 @@ catch (ApiException<GetLfTagExpressionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLfTagExpressionAsResult(new GetLfTagExpressionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLfTagExpressionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2043,6 +2853,8 @@ catch (ApiException<GetLfTagExpressionError> ex)
 **OnSuccess**: <code>[GetLfTagExpressionResponse](src/AmazonLakeFormation/Models/GetLfTagExpressionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetLfTagExpressionError](src/AmazonLakeFormation/Errors/GetLfTagExpressionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLfTagExpressionResponse, GetLfTagExpressionError&gt;&gt; GetLfTagExpressionAsResult(GetLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2091,6 +2903,30 @@ catch (ApiException<GetQueryStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryStateAsResult(new GetQueryStateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetQueryStateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2109,6 +2945,8 @@ catch (ApiException<GetQueryStateError> ex)
 **OnSuccess**: <code>[GetQueryStateResponse](src/AmazonLakeFormation/Models/GetQueryStateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetQueryStateError](src/AmazonLakeFormation/Errors/GetQueryStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetQueryStateResponse, GetQueryStateError&gt;&gt; GetQueryStateAsResult(GetQueryStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2157,6 +2995,30 @@ catch (ApiException<GetQueryStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryStatisticsAsResult(new GetQueryStatisticsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetQueryStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2175,6 +3037,8 @@ catch (ApiException<GetQueryStatisticsError> ex)
 **OnSuccess**: <code>[GetQueryStatisticsResponse](src/AmazonLakeFormation/Models/GetQueryStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetQueryStatisticsError](src/AmazonLakeFormation/Errors/GetQueryStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetQueryStatisticsResponse, GetQueryStatisticsError&gt;&gt; GetQueryStatisticsAsResult(GetQueryStatisticsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2223,6 +3087,30 @@ catch (ApiException<GetRlsPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetRlsPolicyAsResult(new GetRlsPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRlsPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2241,6 +3129,8 @@ catch (ApiException<GetRlsPolicyError> ex)
 **OnSuccess**: <code>[GetRlsPolicyResponse](src/AmazonLakeFormation/Models/GetRlsPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetRlsPolicyError](src/AmazonLakeFormation/Errors/GetRlsPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRlsPolicyResponse, GetRlsPolicyError&gt;&gt; GetRlsPolicyAsResult(GetRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2289,6 +3179,30 @@ catch (ApiException<GetResourceLfTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetResourceLfTagsAsResult(new GetResourceLfTagsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetResourceLfTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2307,6 +3221,8 @@ catch (ApiException<GetResourceLfTagsError> ex)
 **OnSuccess**: <code>[GetResourceLfTagsResponse](src/AmazonLakeFormation/Models/GetResourceLfTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetResourceLfTagsError](src/AmazonLakeFormation/Errors/GetResourceLfTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetResourceLfTagsResponse, GetResourceLfTagsError&gt;&gt; GetResourceLfTagsAsResult(GetResourceLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2355,6 +3271,30 @@ catch (ApiException<GetTableObjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTableObjectsAsResult(new GetTableObjectsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTableObjectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2373,6 +3313,8 @@ catch (ApiException<GetTableObjectsError> ex)
 **OnSuccess**: <code>[GetTableObjectsResponse](src/AmazonLakeFormation/Models/GetTableObjectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetTableObjectsError](src/AmazonLakeFormation/Errors/GetTableObjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTableObjectsResponse, GetTableObjectsError&gt;&gt; GetTableObjectsAsResult(GetTableObjectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2422,6 +3364,31 @@ catch (ApiException<GetTemporaryDataLocationCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTemporaryDataLocationCredentialsAsResult(
+    new GetTemporaryDataLocationCredentialsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTemporaryDataLocationCredentialsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2440,6 +3407,8 @@ catch (ApiException<GetTemporaryDataLocationCredentialsError> ex)
 **OnSuccess**: <code>[GetTemporaryDataLocationCredentialsResponse](src/AmazonLakeFormation/Models/GetTemporaryDataLocationCredentialsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetTemporaryDataLocationCredentialsError](src/AmazonLakeFormation/Errors/GetTemporaryDataLocationCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTemporaryDataLocationCredentialsResponse, GetTemporaryDataLocationCredentialsError&gt;&gt; GetTemporaryDataLocationCredentialsAsResult(GetTemporaryDataLocationCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2489,6 +3458,31 @@ catch (ApiException<GetTemporaryGlueFunctionCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTemporaryGlueFunctionCredentialsAsResult(
+    new GetTemporaryGlueFunctionCredentialsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTemporaryGlueFunctionCredentialsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2507,6 +3501,8 @@ catch (ApiException<GetTemporaryGlueFunctionCredentialsError> ex)
 **OnSuccess**: <code>[GetTemporaryGlueFunctionCredentialsResponse](src/AmazonLakeFormation/Models/GetTemporaryGlueFunctionCredentialsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetTemporaryGlueFunctionCredentialsError](src/AmazonLakeFormation/Errors/GetTemporaryGlueFunctionCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTemporaryGlueFunctionCredentialsResponse, GetTemporaryGlueFunctionCredentialsError&gt;&gt; GetTemporaryGlueFunctionCredentialsAsResult(GetTemporaryGlueFunctionCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2556,6 +3552,31 @@ catch (ApiException<GetTemporaryGluePartitionCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTemporaryGluePartitionCredentialsAsResult(
+    new GetTemporaryGluePartitionCredentialsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTemporaryGluePartitionCredentialsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2574,6 +3595,8 @@ catch (ApiException<GetTemporaryGluePartitionCredentialsError> ex)
 **OnSuccess**: <code>[GetTemporaryGluePartitionCredentialsResponse](src/AmazonLakeFormation/Models/GetTemporaryGluePartitionCredentialsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetTemporaryGluePartitionCredentialsError](src/AmazonLakeFormation/Errors/GetTemporaryGluePartitionCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTemporaryGluePartitionCredentialsResponse, GetTemporaryGluePartitionCredentialsError&gt;&gt; GetTemporaryGluePartitionCredentialsAsResult(GetTemporaryGluePartitionCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2623,6 +3646,31 @@ catch (ApiException<GetTemporaryGlueTableCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTemporaryGlueTableCredentialsAsResult(
+    new GetTemporaryGlueTableCredentialsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTemporaryGlueTableCredentialsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2641,6 +3689,8 @@ catch (ApiException<GetTemporaryGlueTableCredentialsError> ex)
 **OnSuccess**: <code>[GetTemporaryGlueTableCredentialsResponse](src/AmazonLakeFormation/Models/GetTemporaryGlueTableCredentialsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetTemporaryGlueTableCredentialsError](src/AmazonLakeFormation/Errors/GetTemporaryGlueTableCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTemporaryGlueTableCredentialsResponse, GetTemporaryGlueTableCredentialsError&gt;&gt; GetTemporaryGlueTableCredentialsAsResult(GetTemporaryGlueTableCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2689,6 +3739,30 @@ catch (ApiException<GetWorkUnitResultsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetWorkUnitResultsAsResult(new GetWorkUnitResultsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetWorkUnitResultsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2707,6 +3781,8 @@ catch (ApiException<GetWorkUnitResultsError> ex)
 **OnSuccess**: <code>[GetWorkUnitResultsResponse](src/AmazonLakeFormation/Models/GetWorkUnitResultsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetWorkUnitResultsError](src/AmazonLakeFormation/Errors/GetWorkUnitResultsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetWorkUnitResultsResponse, GetWorkUnitResultsError&gt;&gt; GetWorkUnitResultsAsResult(GetWorkUnitResultsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2755,6 +3831,30 @@ catch (ApiException<GetWorkUnitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetWorkUnitsAsResult(new GetWorkUnitsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetWorkUnitsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2773,6 +3873,8 @@ catch (ApiException<GetWorkUnitsError> ex)
 **OnSuccess**: <code>[GetWorkUnitsResponse](src/AmazonLakeFormation/Models/GetWorkUnitsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GetWorkUnitsError](src/AmazonLakeFormation/Errors/GetWorkUnitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetWorkUnitsResponse, GetWorkUnitsError&gt;&gt; GetWorkUnitsAsResult(GetWorkUnitsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2821,6 +3923,30 @@ catch (ApiException<ListDataCellsFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListDataCellsFilterAsResult(new ListDataCellsFilterOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataCellsFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2839,6 +3965,8 @@ catch (ApiException<ListDataCellsFilterError> ex)
 **OnSuccess**: <code>[ListDataCellsFilterResponse](src/AmazonLakeFormation/Models/ListDataCellsFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListDataCellsFilterError](src/AmazonLakeFormation/Errors/ListDataCellsFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataCellsFilterResponse, ListDataCellsFilterError&gt;&gt; ListDataCellsFilterAsResult(ListDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2887,6 +4015,30 @@ catch (ApiException<ListLfTagExpressionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLfTagExpressionsAsResult(new ListLfTagExpressionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLfTagExpressionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2905,6 +4057,8 @@ catch (ApiException<ListLfTagExpressionsError> ex)
 **OnSuccess**: <code>[ListLfTagExpressionsResponse](src/AmazonLakeFormation/Models/ListLfTagExpressionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListLfTagExpressionsError](src/AmazonLakeFormation/Errors/ListLfTagExpressionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLfTagExpressionsResponse, ListLfTagExpressionsError&gt;&gt; ListLfTagExpressionsAsResult(ListLfTagExpressionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2953,6 +4107,30 @@ catch (ApiException<ListLfTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLfTagsAsResult(new ListLfTagsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLfTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2971,6 +4149,8 @@ catch (ApiException<ListLfTagsError> ex)
 **OnSuccess**: <code>[ListLfTagsResponse](src/AmazonLakeFormation/Models/ListLfTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListLfTagsError](src/AmazonLakeFormation/Errors/ListLfTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLfTagsResponse, ListLfTagsError&gt;&gt; ListLfTagsAsResult(ListLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3019,6 +4199,30 @@ catch (ApiException<ListLakeFormationOptInsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLakeFormationOptInsAsResult(new ListLakeFormationOptInsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLakeFormationOptInsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3037,6 +4241,8 @@ catch (ApiException<ListLakeFormationOptInsError> ex)
 **OnSuccess**: <code>[ListLakeFormationOptInsResponse](src/AmazonLakeFormation/Models/ListLakeFormationOptInsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListLakeFormationOptInsError](src/AmazonLakeFormation/Errors/ListLakeFormationOptInsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLakeFormationOptInsResponse, ListLakeFormationOptInsError&gt;&gt; ListLakeFormationOptInsAsResult(ListLakeFormationOptInsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3085,6 +4291,30 @@ catch (ApiException<ListRlsPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRlsPoliciesAsResult(new ListRlsPoliciesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRlsPoliciesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3103,6 +4333,8 @@ catch (ApiException<ListRlsPoliciesError> ex)
 **OnSuccess**: <code>[ListRlsPoliciesResponse](src/AmazonLakeFormation/Models/ListRlsPoliciesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListRlsPoliciesError](src/AmazonLakeFormation/Errors/ListRlsPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRlsPoliciesResponse, ListRlsPoliciesError&gt;&gt; ListRlsPoliciesAsResult(ListRlsPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3151,6 +4383,30 @@ catch (ApiException<ListRlsPolicyAttachmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRlsPolicyAttachmentsAsResult(new ListRlsPolicyAttachmentsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRlsPolicyAttachmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3169,6 +4425,8 @@ catch (ApiException<ListRlsPolicyAttachmentsError> ex)
 **OnSuccess**: <code>[ListRlsPolicyAttachmentsResponse](src/AmazonLakeFormation/Models/ListRlsPolicyAttachmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListRlsPolicyAttachmentsError](src/AmazonLakeFormation/Errors/ListRlsPolicyAttachmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRlsPolicyAttachmentsResponse, ListRlsPolicyAttachmentsError&gt;&gt; ListRlsPolicyAttachmentsAsResult(ListRlsPolicyAttachmentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3217,6 +4475,31 @@ catch (ApiException<ListTableStorageOptimizersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTableStorageOptimizersAsResult(
+    new ListTableStorageOptimizersOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTableStorageOptimizersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3235,6 +4518,8 @@ catch (ApiException<ListTableStorageOptimizersError> ex)
 **OnSuccess**: <code>[ListTableStorageOptimizersResponse](src/AmazonLakeFormation/Models/ListTableStorageOptimizersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListTableStorageOptimizersError](src/AmazonLakeFormation/Errors/ListTableStorageOptimizersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTableStorageOptimizersResponse, ListTableStorageOptimizersError&gt;&gt; ListTableStorageOptimizersAsResult(ListTableStorageOptimizersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3283,6 +4568,30 @@ catch (ApiException<ListTransactionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTransactionsAsResult(new ListTransactionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTransactionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3301,6 +4610,8 @@ catch (ApiException<ListTransactionsError> ex)
 **OnSuccess**: <code>[ListTransactionsResponse](src/AmazonLakeFormation/Models/ListTransactionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListTransactionsError](src/AmazonLakeFormation/Errors/ListTransactionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTransactionsResponse, ListTransactionsError&gt;&gt; ListTransactionsAsResult(ListTransactionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3349,6 +4660,30 @@ catch (ApiException<PutDataLakeSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutDataLakeSettingsAsResult(new PutDataLakeSettingsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3367,6 +4702,8 @@ catch (ApiException<PutDataLakeSettingsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[PutDataLakeSettingsError](src/AmazonLakeFormation/Errors/PutDataLakeSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PutDataLakeSettingsError&gt;&gt; PutDataLakeSettingsAsResult(PutDataLakeSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3415,6 +4752,30 @@ catch (ApiException<RemoveLfTagsFromResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveLfTagsFromResourceAsResult(new RemoveLfTagsFromResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveLfTagsFromResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3433,6 +4794,8 @@ catch (ApiException<RemoveLfTagsFromResourceError> ex)
 **OnSuccess**: <code>[RemoveLfTagsFromResourceResponse](src/AmazonLakeFormation/Models/RemoveLfTagsFromResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[RemoveLfTagsFromResourceError](src/AmazonLakeFormation/Errors/RemoveLfTagsFromResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveLfTagsFromResourceResponse, RemoveLfTagsFromResourceError&gt;&gt; RemoveLfTagsFromResourceAsResult(RemoveLfTagsFromResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3481,6 +4844,30 @@ catch (ApiException<SearchDatabasesByLfTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchDatabasesByLfTagsAsResult(new SearchDatabasesByLfTagsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchDatabasesByLfTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3499,6 +4886,8 @@ catch (ApiException<SearchDatabasesByLfTagsError> ex)
 **OnSuccess**: <code>[SearchDatabasesByLfTagsResponse](src/AmazonLakeFormation/Models/SearchDatabasesByLfTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[SearchDatabasesByLfTagsError](src/AmazonLakeFormation/Errors/SearchDatabasesByLfTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchDatabasesByLfTagsResponse, SearchDatabasesByLfTagsError&gt;&gt; SearchDatabasesByLfTagsAsResult(SearchDatabasesByLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3547,6 +4936,30 @@ catch (ApiException<SearchTablesByLfTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchTablesByLfTagsAsResult(new SearchTablesByLfTagsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchTablesByLfTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3565,6 +4978,8 @@ catch (ApiException<SearchTablesByLfTagsError> ex)
 **OnSuccess**: <code>[SearchTablesByLfTagsResponse](src/AmazonLakeFormation/Models/SearchTablesByLfTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[SearchTablesByLfTagsError](src/AmazonLakeFormation/Errors/SearchTablesByLfTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchTablesByLfTagsResponse, SearchTablesByLfTagsError&gt;&gt; SearchTablesByLfTagsAsResult(SearchTablesByLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3613,6 +5028,30 @@ catch (ApiException<StartQueryPlanningError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartQueryPlanningAsResult(new StartQueryPlanningOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartQueryPlanningResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3631,6 +5070,8 @@ catch (ApiException<StartQueryPlanningError> ex)
 **OnSuccess**: <code>[StartQueryPlanningResponse](src/AmazonLakeFormation/Models/StartQueryPlanningResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[StartQueryPlanningError](src/AmazonLakeFormation/Errors/StartQueryPlanningError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartQueryPlanningResponse, StartQueryPlanningError&gt;&gt; StartQueryPlanningAsResult(StartQueryPlanningOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3679,6 +5120,30 @@ catch (ApiException<StartTransactionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartTransactionAsResult(new StartTransactionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartTransactionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOperationTimeoutException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OperationTimeoutException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3697,6 +5162,8 @@ catch (ApiException<StartTransactionError> ex)
 **OnSuccess**: <code>[StartTransactionResponse](src/AmazonLakeFormation/Models/StartTransactionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[StartTransactionError](src/AmazonLakeFormation/Errors/StartTransactionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartTransactionResponse, StartTransactionError&gt;&gt; StartTransactionAsResult(StartTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3745,6 +5212,30 @@ catch (ApiException<UpdateDataCellsFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateDataCellsFilterAsResult(new UpdateDataCellsFilterOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3763,6 +5254,8 @@ catch (ApiException<UpdateDataCellsFilterError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateDataCellsFilterError](src/AmazonLakeFormation/Errors/UpdateDataCellsFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateDataCellsFilterError&gt;&gt; UpdateDataCellsFilterAsResult(UpdateDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3811,6 +5304,30 @@ catch (ApiException<UpdateLfTagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateLfTagAsResult(new UpdateLfTagOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3829,6 +5346,8 @@ catch (ApiException<UpdateLfTagError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateLfTagError](src/AmazonLakeFormation/Errors/UpdateLfTagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateLfTagError&gt;&gt; UpdateLfTagAsResult(UpdateLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3877,6 +5396,30 @@ catch (ApiException<UpdateLfTagExpressionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateLfTagExpressionAsResult(new UpdateLfTagExpressionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3895,6 +5438,8 @@ catch (ApiException<UpdateLfTagExpressionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateLfTagExpressionError](src/AmazonLakeFormation/Errors/UpdateLfTagExpressionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateLfTagExpressionError&gt;&gt; UpdateLfTagExpressionAsResult(UpdateLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3944,6 +5489,31 @@ catch (ApiException<UpdateLakeFormationIdentityCenterConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateLakeFormationIdentityCenterConfigurationAsResult(
+    new UpdateLakeFormationIdentityCenterConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3962,6 +5532,8 @@ catch (ApiException<UpdateLakeFormationIdentityCenterConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateLakeFormationIdentityCenterConfigurationError](src/AmazonLakeFormation/Errors/UpdateLakeFormationIdentityCenterConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateLakeFormationIdentityCenterConfigurationError&gt;&gt; UpdateLakeFormationIdentityCenterConfigurationAsResult(UpdateLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4010,6 +5582,30 @@ catch (ApiException<UpdateRlsPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRlsPolicyAsResult(new UpdateRlsPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4028,6 +5624,8 @@ catch (ApiException<UpdateRlsPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateRlsPolicyError](src/AmazonLakeFormation/Errors/UpdateRlsPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateRlsPolicyError&gt;&gt; UpdateRlsPolicyAsResult(UpdateRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4076,6 +5674,30 @@ catch (ApiException<UpdateResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateResourceAsResult(new UpdateResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4094,6 +5716,8 @@ catch (ApiException<UpdateResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateResourceError](src/AmazonLakeFormation/Errors/UpdateResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateResourceError&gt;&gt; UpdateResourceAsResult(UpdateResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4142,6 +5766,30 @@ catch (ApiException<UpdateTableObjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateTableObjectsAsResult(new UpdateTableObjectsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4160,6 +5808,8 @@ catch (ApiException<UpdateTableObjectsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateTableObjectsError](src/AmazonLakeFormation/Errors/UpdateTableObjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateTableObjectsError&gt;&gt; UpdateTableObjectsAsResult(UpdateTableObjectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4209,6 +5859,31 @@ catch (ApiException<UpdateTableStorageOptimizerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateTableStorageOptimizerAsResult(
+    new UpdateTableStorageOptimizerOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateTableStorageOptimizerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4227,6 +5902,8 @@ catch (ApiException<UpdateTableStorageOptimizerError> ex)
 **OnSuccess**: <code>[UpdateTableStorageOptimizerResponse](src/AmazonLakeFormation/Models/UpdateTableStorageOptimizerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[UpdateTableStorageOptimizerError](src/AmazonLakeFormation/Errors/UpdateTableStorageOptimizerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateTableStorageOptimizerResponse, UpdateTableStorageOptimizerError&gt;&gt; UpdateTableStorageOptimizerAsResult(UpdateTableStorageOptimizerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4279,6 +5956,30 @@ catch (ApiException<DeregisterResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.DeregisterResourceAsResult(new DeregisterResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4297,6 +5998,8 @@ catch (ApiException<DeregisterResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DeregisterResourceError](src/AmazonLakeFormation/Errors/DeregisterResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeregisterResourceError&gt;&gt; DeregisterResourceAsResult(DeregisterResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4345,6 +6048,30 @@ catch (ApiException<DescribeResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.DescribeResourceAsResult(new DescribeResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEntityNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EntityNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4363,6 +6090,8 @@ catch (ApiException<DescribeResourceError> ex)
 **OnSuccess**: <code>[DescribeResourceResponse](src/AmazonLakeFormation/Models/DescribeResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[DescribeResourceError](src/AmazonLakeFormation/Errors/DescribeResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeResourceResponse, DescribeResourceError&gt;&gt; DescribeResourceAsResult(DescribeResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4411,6 +6140,30 @@ catch (ApiException<GrantPermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.GrantPermissionsAsResult(new GrantPermissionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4429,6 +6182,8 @@ catch (ApiException<GrantPermissionsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[GrantPermissionsError](src/AmazonLakeFormation/Errors/GrantPermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, GrantPermissionsError&gt;&gt; GrantPermissionsAsResult(GrantPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4477,6 +6232,30 @@ catch (ApiException<ListPermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.ListPermissionsAsResult(new ListPermissionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPermissionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4495,6 +6274,8 @@ catch (ApiException<ListPermissionsError> ex)
 **OnSuccess**: <code>[ListPermissionsResponse](src/AmazonLakeFormation/Models/ListPermissionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListPermissionsError](src/AmazonLakeFormation/Errors/ListPermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPermissionsResponse, ListPermissionsError&gt;&gt; ListPermissionsAsResult(ListPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4543,6 +6324,30 @@ catch (ApiException<ListResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.ListResourcesAsResult(new ListResourcesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListResourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidInputException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidInputException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4561,6 +6366,8 @@ catch (ApiException<ListResourcesError> ex)
 **OnSuccess**: <code>[ListResourcesResponse](src/AmazonLakeFormation/Models/ListResourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[ListResourcesError](src/AmazonLakeFormation/Errors/ListResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListResourcesResponse, ListResourcesError&gt;&gt; ListResourcesAsResult(ListResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4609,6 +6416,30 @@ catch (ApiException<RegisterResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.RegisterResourceAsResult(new RegisterResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAlreadyExistsException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AlreadyExistsException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4627,6 +6458,8 @@ catch (ApiException<RegisterResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[RegisterResourceError](src/AmazonLakeFormation/Errors/RegisterResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RegisterResourceError&gt;&gt; RegisterResourceAsResult(RegisterResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4675,6 +6508,30 @@ catch (ApiException<RevokePermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.RevokePermissionsAsResult(new RevokePermissionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentModificationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentModificationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4693,6 +6550,8 @@ catch (ApiException<RevokePermissionsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonLakeFormation/Core/Exceptions/ApiException.cs)&lt;[RevokePermissionsError](src/AmazonLakeFormation/Errors/RevokePermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RevokePermissionsError&gt;&gt; RevokePermissionsAsResult(RevokePermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

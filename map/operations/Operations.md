@@ -11,6 +11,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `AddLfTagsToResource(AddLfTagsToResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AddLfTagsToResourceResponse`
+- **Result**: `Task<ApiResult<AddLfTagsToResourceResponse, AddLfTagsToResourceError>> AddLfTagsToResourceAsResult(AddLfTagsToResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddLfTagsToResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `AssumeDecoratedRoleWithSaml(AssumeDecoratedRoleWithSamlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AssumeDecoratedRoleWithSamlResponse`
+- **Result**: `Task<ApiResult<AssumeDecoratedRoleWithSamlResponse, AssumeDecoratedRoleWithSamlError>> AssumeDecoratedRoleWithSamlAsResult(AssumeDecoratedRoleWithSamlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssumeDecoratedRoleWithSamlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `AttachRlsPolicy(AttachRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AttachRlsPolicyError>> AttachRlsPolicyAsResult(AttachRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AttachRlsPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAlreadyExistsException([NotNullWhen(true)] out AlreadyExistsException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGrantPermissions(BatchGrantPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGrantPermissionsResponse`
+- **Result**: `Task<ApiResult<BatchGrantPermissionsResponse, BatchGrantPermissionsError>> BatchGrantPermissionsAsResult(BatchGrantPermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGrantPermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchRevokePermissions(BatchRevokePermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchRevokePermissionsResponse`
+- **Result**: `Task<ApiResult<BatchRevokePermissionsResponse, BatchRevokePermissionsError>> BatchRevokePermissionsAsResult(BatchRevokePermissionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchRevokePermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CancelTransaction(CancelTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CancelTransactionError>> CancelTransactionAsResult(CancelTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelTransactionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +118,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CommitTransaction(CommitTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CommitTransactionResponse`
+- **Result**: `Task<ApiResult<CommitTransactionResponse, CommitTransactionError>> CommitTransactionAsResult(CommitTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CommitTransactionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,6 +136,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateDataCellsFilter(CreateDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateDataCellsFilterError>> CreateDataCellsFilterAsResult(CreateDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDataCellsFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAlreadyExistsException([NotNullWhen(true)] out AlreadyExistsException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLakeFormationIdentityCenterConfiguration(CreateLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateLakeFormationIdentityCenterConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateLakeFormationIdentityCenterConfigurationResponse, CreateLakeFormationIdentityCenterConfigurationError>> CreateLakeFormationIdentityCenterConfigurationAsResult(CreateLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLakeFormationIdentityCenterConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAlreadyExistsException([NotNullWhen(true)] out AlreadyExistsException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -164,6 +173,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLakeFormationOptIn(CreateLakeFormationOptInOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateLakeFormationOptInError>> CreateLakeFormationOptInAsResult(CreateLakeFormationOptInOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLakeFormationOptInError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -181,6 +191,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLfTag(CreateLfTagRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateLfTagError>> CreateLfTagAsResult(CreateLfTagRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLfTagError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -198,6 +209,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLfTagExpression(CreateLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateLfTagExpressionError>> CreateLfTagExpressionAsResult(CreateLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLfTagExpressionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -215,6 +227,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateRlsPolicy(CreateRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateRlsPolicyError>> CreateRlsPolicyAsResult(CreateRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRlsPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAlreadyExistsException([NotNullWhen(true)] out AlreadyExistsException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -232,6 +245,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteDataCellsFilter(DeleteDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteDataCellsFilterError>> DeleteDataCellsFilterAsResult(DeleteDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDataCellsFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -249,6 +263,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteLakeFormationIdentityCenterConfiguration(DeleteLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteLakeFormationIdentityCenterConfigurationError>> DeleteLakeFormationIdentityCenterConfigurationAsResult(DeleteLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLakeFormationIdentityCenterConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -266,6 +281,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteLakeFormationOptIn(DeleteLakeFormationOptInOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteLakeFormationOptInError>> DeleteLakeFormationOptInAsResult(DeleteLakeFormationOptInOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLakeFormationOptInError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -283,6 +299,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteLfTag(DeleteLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteLfTagError>> DeleteLfTagAsResult(DeleteLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLfTagError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -300,6 +317,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteLfTagExpression(DeleteLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteLfTagExpressionError>> DeleteLfTagExpressionAsResult(DeleteLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLfTagExpressionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -317,6 +335,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteObjectsOnCancel(DeleteObjectsOnCancelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteObjectsOnCancelError>> DeleteObjectsOnCancelAsResult(DeleteObjectsOnCancelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteObjectsOnCancelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -333,6 +352,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteRlsPolicy(DeleteRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteRlsPolicyError>> DeleteRlsPolicyAsResult(DeleteRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRlsPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -350,6 +370,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeLakeFormationIdentityCenterConfiguration(DescribeLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeLakeFormationIdentityCenterConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeLakeFormationIdentityCenterConfigurationResponse, DescribeLakeFormationIdentityCenterConfigurationError>> DescribeLakeFormationIdentityCenterConfigurationAsResult(DescribeLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeLakeFormationIdentityCenterConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -368,6 +389,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeTransaction(DescribeTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeTransactionResponse`
+- **Result**: `Task<ApiResult<DescribeTransactionResponse, DescribeTransactionError>> DescribeTransactionAsResult(DescribeTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTransactionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -385,6 +407,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `DetachRlsPolicy(DetachRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DetachRlsPolicyError>> DetachRlsPolicyAsResult(DetachRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DetachRlsPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -402,6 +425,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ExtendTransaction(ExtendTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, ExtendTransactionError>> ExtendTransactionAsResult(ExtendTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExtendTransactionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -418,6 +442,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetDataCellsFilter(GetDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetDataCellsFilterResponse`
+- **Result**: `Task<ApiResult<GetDataCellsFilterResponse, GetDataCellsFilterError>> GetDataCellsFilterAsResult(GetDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataCellsFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -436,6 +461,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetDataLakePrincipal(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetDataLakePrincipalResponse`
+- **Result**: `Task<ApiResult<GetDataLakePrincipalResponse, GetDataLakePrincipalError>> GetDataLakePrincipalAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataLakePrincipalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOperationTimeoutException([NotNullWhen(true)] out OperationTimeoutException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -452,6 +478,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetDataLakeSettings(GetDataLakeSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetDataLakeSettingsResponse`
+- **Result**: `Task<ApiResult<GetDataLakeSettingsResponse, GetDataLakeSettingsError>> GetDataLakeSettingsAsResult(GetDataLakeSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataLakeSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -469,6 +496,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetEffectivePermissionsForPath(GetEffectivePermissionsForPathOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetEffectivePermissionsForPathResponse`
+- **Result**: `Task<ApiResult<GetEffectivePermissionsForPathResponse, GetEffectivePermissionsForPathError>> GetEffectivePermissionsForPathAsResult(GetEffectivePermissionsForPathOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEffectivePermissionsForPathError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -486,6 +514,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetGlueFunctionSessionContext(GetGlueFunctionSessionContextOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetGlueFunctionSessionContextResponse`
+- **Result**: `Task<ApiResult<GetGlueFunctionSessionContextResponse, GetGlueFunctionSessionContextError>> GetGlueFunctionSessionContextAsResult(GetGlueFunctionSessionContextOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGlueFunctionSessionContextError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -504,6 +533,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetLfTag(GetLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetLfTagResponse`
+- **Result**: `Task<ApiResult<GetLfTagResponse, GetLfTagError>> GetLfTagAsResult(GetLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLfTagError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -522,6 +552,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetLfTagExpression(GetLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetLfTagExpressionResponse`
+- **Result**: `Task<ApiResult<GetLfTagExpressionResponse, GetLfTagExpressionError>> GetLfTagExpressionAsResult(GetLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLfTagExpressionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -540,6 +571,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetQueryState(GetQueryStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetQueryStateResponse`
+- **Result**: `Task<ApiResult<GetQueryStateResponse, GetQueryStateError>> GetQueryStateAsResult(GetQueryStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetQueryStateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -558,6 +590,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetQueryStatistics(GetQueryStatisticsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetQueryStatisticsResponse`
+- **Result**: `Task<ApiResult<GetQueryStatisticsResponse, GetQueryStatisticsError>> GetQueryStatisticsAsResult(GetQueryStatisticsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetQueryStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetExpiredException([NotNullWhen(true)] out ExpiredException? value)` [410] · `TryGetStatisticsNotReadyYetException([NotNullWhen(true)] out StatisticsNotReadyYetException? value)` [420] · `TryGetThrottledException([NotNullWhen(true)] out ThrottledException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -579,6 +612,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetResourceLfTags(GetResourceLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetResourceLfTagsResponse`
+- **Result**: `Task<ApiResult<GetResourceLfTagsResponse, GetResourceLfTagsError>> GetResourceLfTagsAsResult(GetResourceLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourceLfTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -597,6 +631,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetRlsPolicy(GetRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetRlsPolicyResponse`
+- **Result**: `Task<ApiResult<GetRlsPolicyResponse, GetRlsPolicyError>> GetRlsPolicyAsResult(GetRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRlsPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -615,6 +650,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetTableObjects(GetTableObjectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetTableObjectsResponse`
+- **Result**: `Task<ApiResult<GetTableObjectsResponse, GetTableObjectsError>> GetTableObjectsAsResult(GetTableObjectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTableObjectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -632,6 +668,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetTemporaryDataLocationCredentials(GetTemporaryDataLocationCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetTemporaryDataLocationCredentialsResponse`
+- **Result**: `Task<ApiResult<GetTemporaryDataLocationCredentialsResponse, GetTemporaryDataLocationCredentialsError>> GetTemporaryDataLocationCredentialsAsResult(GetTemporaryDataLocationCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTemporaryDataLocationCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -650,6 +687,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetTemporaryGlueFunctionCredentials(GetTemporaryGlueFunctionCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetTemporaryGlueFunctionCredentialsResponse`
+- **Result**: `Task<ApiResult<GetTemporaryGlueFunctionCredentialsResponse, GetTemporaryGlueFunctionCredentialsError>> GetTemporaryGlueFunctionCredentialsAsResult(GetTemporaryGlueFunctionCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTemporaryGlueFunctionCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -668,6 +706,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetTemporaryGluePartitionCredentials(GetTemporaryGluePartitionCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetTemporaryGluePartitionCredentialsResponse`
+- **Result**: `Task<ApiResult<GetTemporaryGluePartitionCredentialsResponse, GetTemporaryGluePartitionCredentialsError>> GetTemporaryGluePartitionCredentialsAsResult(GetTemporaryGluePartitionCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTemporaryGluePartitionCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -686,6 +725,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetTemporaryGlueTableCredentials(GetTemporaryGlueTableCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetTemporaryGlueTableCredentialsResponse`
+- **Result**: `Task<ApiResult<GetTemporaryGlueTableCredentialsResponse, GetTemporaryGlueTableCredentialsError>> GetTemporaryGlueTableCredentialsAsResult(GetTemporaryGlueTableCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTemporaryGlueTableCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -704,6 +744,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetWorkUnitResults(GetWorkUnitResultsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetWorkUnitResultsResponse`
+- **Result**: `Task<ApiResult<GetWorkUnitResultsResponse, GetWorkUnitResultsError>> GetWorkUnitResultsAsResult(GetWorkUnitResultsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWorkUnitResultsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetExpiredException([NotNullWhen(true)] out ExpiredException? value)` [410] · `TryGetThrottledException([NotNullWhen(true)] out ThrottledException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -724,6 +765,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetWorkUnits(GetWorkUnitsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetWorkUnitsResponse`
+- **Result**: `Task<ApiResult<GetWorkUnitsResponse, GetWorkUnitsError>> GetWorkUnitsAsResult(GetWorkUnitsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWorkUnitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetExpiredException([NotNullWhen(true)] out ExpiredException? value)` [410] · `TryGetWorkUnitsNotReadyYetException([NotNullWhen(true)] out WorkUnitsNotReadyYetException? value)` [420] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -744,6 +786,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListDataCellsFilter(ListDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListDataCellsFilterResponse`
+- **Result**: `Task<ApiResult<ListDataCellsFilterResponse, ListDataCellsFilterError>> ListDataCellsFilterAsResult(ListDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDataCellsFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -762,6 +805,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListLakeFormationOptIns(ListLakeFormationOptInsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListLakeFormationOptInsResponse`
+- **Result**: `Task<ApiResult<ListLakeFormationOptInsResponse, ListLakeFormationOptInsError>> ListLakeFormationOptInsAsResult(ListLakeFormationOptInsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLakeFormationOptInsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -780,6 +824,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListLfTagExpressions(ListLfTagExpressionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListLfTagExpressionsResponse`
+- **Result**: `Task<ApiResult<ListLfTagExpressionsResponse, ListLfTagExpressionsError>> ListLfTagExpressionsAsResult(ListLfTagExpressionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLfTagExpressionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -798,6 +843,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListLfTags(ListLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListLfTagsResponse`
+- **Result**: `Task<ApiResult<ListLfTagsResponse, ListLfTagsError>> ListLfTagsAsResult(ListLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLfTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -816,6 +862,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListRlsPolicies(ListRlsPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListRlsPoliciesResponse`
+- **Result**: `Task<ApiResult<ListRlsPoliciesResponse, ListRlsPoliciesError>> ListRlsPoliciesAsResult(ListRlsPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRlsPoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -834,6 +881,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListRlsPolicyAttachments(ListRlsPolicyAttachmentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListRlsPolicyAttachmentsResponse`
+- **Result**: `Task<ApiResult<ListRlsPolicyAttachmentsResponse, ListRlsPolicyAttachmentsError>> ListRlsPolicyAttachmentsAsResult(ListRlsPolicyAttachmentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRlsPolicyAttachmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -852,6 +900,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListTableStorageOptimizers(ListTableStorageOptimizersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListTableStorageOptimizersResponse`
+- **Result**: `Task<ApiResult<ListTableStorageOptimizersResponse, ListTableStorageOptimizersError>> ListTableStorageOptimizersAsResult(ListTableStorageOptimizersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTableStorageOptimizersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -870,6 +919,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListTransactions(ListTransactionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListTransactionsResponse`
+- **Result**: `Task<ApiResult<ListTransactionsResponse, ListTransactionsError>> ListTransactionsAsResult(ListTransactionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTransactionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -887,6 +937,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `PutDataLakeSettings(PutDataLakeSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, PutDataLakeSettingsError>> PutDataLakeSettingsAsResult(PutDataLakeSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutDataLakeSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -903,6 +954,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `RemoveLfTagsFromResource(RemoveLfTagsFromResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `RemoveLfTagsFromResourceResponse`
+- **Result**: `Task<ApiResult<RemoveLfTagsFromResourceResponse, RemoveLfTagsFromResourceError>> RemoveLfTagsFromResourceAsResult(RemoveLfTagsFromResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveLfTagsFromResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -921,6 +973,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchDatabasesByLfTags(SearchDatabasesByLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchDatabasesByLfTagsResponse`
+- **Result**: `Task<ApiResult<SearchDatabasesByLfTagsResponse, SearchDatabasesByLfTagsError>> SearchDatabasesByLfTagsAsResult(SearchDatabasesByLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchDatabasesByLfTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -939,6 +992,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchTablesByLfTags(SearchTablesByLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchTablesByLfTagsResponse`
+- **Result**: `Task<ApiResult<SearchTablesByLfTagsResponse, SearchTablesByLfTagsError>> SearchTablesByLfTagsAsResult(SearchTablesByLfTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchTablesByLfTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -957,6 +1011,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartQueryPlanning(StartQueryPlanningOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartQueryPlanningResponse`
+- **Result**: `Task<ApiResult<StartQueryPlanningResponse, StartQueryPlanningError>> StartQueryPlanningAsResult(StartQueryPlanningOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartQueryPlanningError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidInputException([NotNullWhen(true)] out InvalidInputException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottledException([NotNullWhen(true)] out ThrottledException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -976,6 +1031,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartTransaction(StartTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartTransactionResponse`
+- **Result**: `Task<ApiResult<StartTransactionResponse, StartTransactionError>> StartTransactionAsResult(StartTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartTransactionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOperationTimeoutException([NotNullWhen(true)] out OperationTimeoutException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -993,6 +1049,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateDataCellsFilter(UpdateDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateDataCellsFilterError>> UpdateDataCellsFilterAsResult(UpdateDataCellsFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDataCellsFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1010,6 +1067,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateLakeFormationIdentityCenterConfiguration(UpdateLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateLakeFormationIdentityCenterConfigurationError>> UpdateLakeFormationIdentityCenterConfigurationAsResult(UpdateLakeFormationIdentityCenterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLakeFormationIdentityCenterConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1027,6 +1085,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateLfTag(UpdateLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateLfTagError>> UpdateLfTagAsResult(UpdateLfTagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLfTagError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1044,6 +1103,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateLfTagExpression(UpdateLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateLfTagExpressionError>> UpdateLfTagExpressionAsResult(UpdateLfTagExpressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLfTagExpressionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1061,6 +1121,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateResource(UpdateResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateResourceError>> UpdateResourceAsResult(UpdateResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1077,6 +1138,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateRlsPolicy(UpdateRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateRlsPolicyError>> UpdateRlsPolicyAsResult(UpdateRlsPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRlsPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1094,6 +1156,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateTableObjects(UpdateTableObjectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateTableObjectsError>> UpdateTableObjectsAsResult(UpdateTableObjectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTableObjectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1110,6 +1173,7 @@ Accessor: `client.Operations` · Source: `src/AmazonLakeFormation/Api/Operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateTableStorageOptimizer(UpdateTableStorageOptimizerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateTableStorageOptimizerResponse`
+- **Result**: `Task<ApiResult<UpdateTableStorageOptimizerResponse, UpdateTableStorageOptimizerError>> UpdateTableStorageOptimizerAsResult(UpdateTableStorageOptimizerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTableStorageOptimizerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEntityNotFoundException([NotNullWhen(true)] out EntityNotFoundException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
